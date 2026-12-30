@@ -1,84 +1,99 @@
-# Hi, I'm Santino Genta 👋
+# Santino Genta
 
-### AI Engineer · I build production-grade AI agents: multi-agent systems, RAG, tool calling (MCP) and evals
+### Senior AI Engineer · Agentic systems, RAG and LLM evaluation
 
-I design agents that are **reliable, not just impressive**: deterministic guardrails around the LLM,
-human-in-the-loop for risky actions, automated evaluation in CI, and measured cost and latency.
+I design and ship AI agents that companies can trust with real actions: moving money, changing orders and talking to
+customers. My focus is the engineering around the model, which is what decides whether an agent survives production.
 
-**Open to AI Engineer / LLM Engineer roles.** → [LinkedIn](https://www.linkedin.com/in/santinogenta) · [santinogenta2325@gmail.com](mailto:santinogenta2325@gmail.com)
+**How I build**
+
+- **The LLM proposes, code decides.** Permissions, limits and money live in deterministic code, never in the prompt.
+- **Evals before opinions.** Changes are judged by a test set with thresholds and a CI gate, not by a good demo.
+- **Grounded or silent.** Answers carry a source or come from a tool. Otherwise the agent hands off to a person.
+- **Built to fail safely.** Human approval for risky actions, circuit breakers, fallbacks and a full audit trail.
+
+📍 Buenos Aires, working remotely · **Open to Senior AI Engineer and LLM Engineer roles**<br>
+💼 [LinkedIn](https://www.linkedin.com/in/santinogenta) · ✉️ [santinogenta2325@gmail.com](mailto:santinogenta2325@gmail.com) · 🌐 [enterprisedataai.com](https://www.enterprisedataai.com/)
 
 ---
 
-## ⭐ Featured projects
+## Selected work
 
-### 🏢 Enterprise Data AI: AI customer support agents that resolve requests
-**Problem:** most support bots only answer from a FAQ. They can't touch business systems, guess when the answer
-isn't in their data, and escalate without context, so customers repeat themselves.<br>
-**Solution:** an agent that resolves the request end to end. It answers from company data with the source
-attached, acts in business systems through MCP, asks a person before risky actions and hands off with full context,
-on WhatsApp, email and web chat.
+### 🏢 Enterprise Data AI · Founder & AI Engineer
+**AI sales and support agent for online stores, on WhatsApp and web chat.** Designed, built and deployed end to end.
 
-- **Hybrid RAG** (BM25 + vector search) over policies, tickets, emails, transcripts and scanned PDFs (OCR), with cited sources
-- **Tool use via MCP:** orders, inventory, payments, helpdesk and CRM, with per-tool rules you control
-- **Human-in-the-loop:** refunds above your limit wait for approval · no source, no guess: it hands off instead
-- **Full audit trail:** every tool call logged with its time, result and approver
+- **Multi-tenant by design:** PostgreSQL Row-Level Security keeps each company's data isolated
+- **Hybrid RAG** (full-text + vector search on pgvector) over catalogs, policies and documents
+- **Policy layer in code:** every tool call is checked before it runs, and risky actions wait for a person
+- **Tamper-evident audit log:** append-only and hash-chained · **2,000+ automated tests**
+- **Connectors** for WooCommerce, Shopify and Tiendanube
 
-🌐 [**Website & demo**](https://www.enterprisedataai.com/) · 🎥 [Video](https://www.enterprisedataai.com/#demo) · 💻 [Code](https://github.com/santinogenta27/AI-Agents-for-Enterprise-Private-Data)
+`Python` `FastAPI` `PostgreSQL` `pgvector` `MCP` `Next.js` `TypeScript` `WhatsApp Cloud API`
 
-### ⚡ NexusAgent: multi-agent deep research system
-**Problem:** competitive research is slow, and LLM reports invent facts.<br>
-**Solution:** a supervisor, retrieval, sandbox, synthesizer and critic agent pipeline that tests hypotheses
-against a company's live public pages and checks every claim against verbatim citations before reporting.
+🌐 [**Website & demo**](https://www.enterprisedataai.com/) · 🎥 [Video](https://www.enterprisedataai.com/#demo) · 🔒 Commercial product, private codebase. Walkthrough on request.
 
-- **~19 s** per full report · **$0.0115** per query · **62/62** citations verified verbatim · **130/130** tests passing
-- **Stack:** TypeScript · Gemini · Genkit · Express · React 19 · Tailwind
+### 🏛️ SentinelOps · Autonomous payment dispute resolution
+**An agent that resolves billing disputes without letting the LLM decide money.** The model reads the ticket. Payouts
+come only from the verified ledger, and refunds over $200 or high-risk cases stop for human approval.
+
+- LangGraph workflow with self-correction loops, prompt-injection defense and an LLM judge on every reply
+- Circuit breaker with a deterministic fallback, so it keeps working when the model provider fails
+- **494 automated tests** · **120-case evaluation suite** as a CI gate · `mypy --strict`
+
+`Python` `LangGraph` `FastAPI` `Pydantic v2` `Stripe (test mode)` `Gemini` `Groq`
+
+🌐 [**Live demo**](https://sentinelops-demo.onrender.com/) · 🎥 [Video](https://youtu.be/5cUCUeijuZU) · 💻 [Code](https://github.com/santinogenta27/sentinelops)
+
+### ⚡ NexusAgent · Multi-agent deep research
+**Competitive research where every claim is checked against its source.** Supervisor, retrieval, sandbox, synthesizer
+and critic agents test hypotheses on a company's live pages. The critic rejects anything it can't match verbatim.
+
+- Measured on a live case study: **~19 s** and **$0.0115** per report, **62/62 citations** verified verbatim
+- SSRF-safe fetching, sandboxed calculations and a cost budget per run · **130-test suite**
+
+`TypeScript` `Genkit` `Gemini` `Express` `React 19`
 
 🌐 [**Live demo**](https://nexus-agent-rub3.onrender.com) · 🎥 [Video](https://youtu.be/h7WO4Wd5TJY) · 💻 [Code](https://github.com/santinogenta27/nexus-agent)
 
-### 🏛️ SentinelOps: autonomous financial dispute resolution agent
-**Problem:** automating refunds with an LLM is risky: one hallucination or prompt injection moves real money.<br>
-**Solution:** a LangGraph agent where *the LLM understands language and code decides money*. Payouts come only
-from the verified ledger; refunds over $200 or high-risk cases stop for human approval; an LLM judge scores
-every reply before it is sent.
+### 👻 GhostOperator · Autonomous web agent
+**Give it a goal in plain language and it operates a real browser until the task is done.** It runs a perceive, reason,
+act and validate loop, and streams every step live to a dashboard.
 
-- Self-correction loops · Human-in-the-loop gate · LLM-as-a-Judge · circuit breaker with deterministic fallback
-- **125 tests** · eval suite as a CI gate · `mypy --strict` · Stripe (test mode) integration
-- **Stack:** Python · LangGraph · FastAPI · Pydantic v2 · Gemini / Groq
+- Structured output in JSON and CSV, plus a video recording of every mission
+- Multi-provider (Gemini and Claude) with retries and backoff
 
-🌐 [**Live demo**](https://sentinelops-demo.onrender.com/) · 🎥 [Video demo](https://youtu.be/5cUCUeijuZU) · 💻 [Code](https://github.com/santinogenta27/sentinelops)
-
----
-
-### 👻 GhostOperator: autonomous web agent
-**Problem:** collecting data from websites by hand is slow, and classic scrapers break whenever a page changes.<br>
-**Solution:** give the agent a goal in plain language. It opens a real Chromium browser and runs a
-**perceive → reason → act → validate** loop until the mission is done, streaming every step live to a dashboard.
-
-- Exports structured results to **JSON and CSV** plus a **video recording** of every mission
-- Live dashboard over WebSockets: agent reasoning, actions, screenshots and metrics in real time
-- Multi-provider (Gemini / Claude) with retries and backoff · labelled demo fallback when no API key is available
-- **Stack:** Python · FastAPI · browser-use · Playwright · WebSockets · React 19 · Vite · Tailwind · Framer Motion
+`Python` `FastAPI` `browser-use` `Playwright` `WebSockets` `React 19`
 
 🎥 [Video](https://youtu.be/XUK7UIzj-vI) · 💻 [Code](https://github.com/santinogenta27/Autonomous-Web-Agent)
 
-### 🏭 MCP Factory: production tool-calling infrastructure
-**Problem:** every AI agent needs tools, and hand-written MCP servers drift out of spec, accept malformed<br>
-inputs and have no retries, cost tracking or tests.
-**Solution:** describe the tools once in a Pydantic-validated blueprint, and a Jinja2 compiler generates a typed,
-documented, tested MCP server ready for Claude, GPT or Gemini agents.
+### 🏭 MCP Factory · Tool infrastructure for agents
+**Describe the tools once and generate a typed MCP server.** A validated blueprint compiles into a server that runs
+over stdio or HTTP, or as a Docker image.
 
-- One blueprint → **stdio MCP, FastAPI HTTP and Docker image**, all identical
-- Strict inputs (`extra="forbid"`) · `ToolCaller` with retries, timing and token-aware cost logging
-- Built-in **accuracy and latency evals** that run on every commit · multi-stage, non-root Docker image
-- **Stack:** Python · MCP SDK (FastMCP) · Pydantic v2 · Jinja2 · FastAPI · pytest · Docker
+- Strict input validation · retries, timing and token-aware cost tracking on every tool call
+
+`Python` `MCP SDK` `Pydantic v2` `Jinja2` `FastAPI` `Docker`
 
 💻 [Code](https://github.com/santinogenta27/mcp-factory)
 
+### 📱 Visual Creator AI · Native iOS app for image and video generation
+**A SwiftUI app that turns prompts into images and video,** with Midjourney-style variations, upscaling and blending.
+
+- Integrates generation, translation and moderation APIs, with asynchronous job tracking
+- In-app subscriptions (StoreKit), real-time sync (Firestore) and offline cache (Core Data)
+
+`Swift` `SwiftUI` `Firebase` `StoreKit` `Core Data` `Core Image`
+
+💻 [Code](https://github.com/santinogenta27/Midjourney-iOS-App)
+
 ---
 
-## 🛠️ Tech
+## Toolbox
 
-**AI / LLM:** LangGraph · LangChain · Genkit · MCP · RAG · LLM-as-a-Judge · evals · Gemini · Claude · OpenAI · Groq<br>
-**Backend:** Python · TypeScript · FastAPI · Express · Pydantic v2 · SQLite · ChromaDB · Docker<br>
-**Frontend:** React 19 · Vite · Tailwind<br>
-**Quality:** pytest · mypy --strict · CI eval gates · Playwright
+| | |
+|---|---|
+| **Agents & LLMs** | LangGraph · LangChain · Genkit · MCP · Claude · Gemini · OpenAI · Groq |
+| **Retrieval** | Hybrid search · pgvector · ChromaDB · OCR pipelines |
+| **Evaluation & reliability** | LLM-as-a-Judge · CI eval gates · pytest · mypy --strict · Playwright |
+| **Backend** | Python · TypeScript · FastAPI · Express · PostgreSQL · Docker |
+| **Frontend & mobile** | React 19 · Next.js · Tailwind · SwiftUI |
